@@ -4,7 +4,7 @@ Tags: woocommerce cart abandonment, woocommerce cart abandonment recovery, Cart 
 Author URI: https://www.tychesoftwares.com/
 Requires at least: 6.3 or higher
 Tested up to: 7.1.3
-Stable tag: 6.9.0
+Stable tag: 7.0.0
 Requires PHP: 7.3
 License: GPLv2 or late
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ Track abandoned carts and send automated, customizable abandoned cart recovery e
 
 Cart abandonment is one of the biggest challenges for any WooCommerce store. While customers leave their carts for different reasons, a well-timed reminder can often bring them back to complete their purchase.
 
-**[Abandoned Cart for WooCommerce](https://www.tychesoftwares.com/store/premium-plugins/woocommerce-abandoned-cart-pro/?utm_source=wprepo&utm_medium=link&utm_campaign=AbandonedCartLite)** helps you recover lost sales by automatically tracking abandoned carts and sending reminder emails to customers who leave without checking out. It includes everything you need to start recovering abandoned carts, including customizable email templates, recovery reports, and support for both guest and logged-in shoppers.
+**[Abandoned Cart for WooCommerce](https://www.tychesoftwares.com/products/woocommerce-abandoned-cart-pro-plugin/?utm_source=wprepo&utm_medium=link&utm_campaign=AbandonedCartLite)** helps you recover lost sales by automatically tracking abandoned carts and sending reminder emails to customers who leave without checking out. It includes everything you need to start recovering abandoned carts, including customizable email templates, recovery reports, and support for both guest and logged-in shoppers.
 
 **[What if you can get better features for less money? - Try Abandoned Cart Pro for just $1](https://www.tychesoftwares.com/products/woocommerce-abandoned-cart-pro-plugin-trial/?utm_source=wprepo&utm_medium=link&utm_campaign=AbandonedCartLite)**
 
@@ -80,7 +80,7 @@ If the plugin helps your business, consider leaving a ⭐⭐⭐⭐⭐ review. Yo
 
 Abandoned Cart Lite includes everything you need to start recovering abandoned WooCommerce carts with automated reminder emails, recovery tracking, reporting, and customizable email templates.
 
-If you're looking for additional recovery tools, [Abandoned Cart Pro for WooCommerce](https://www.tychesoftwares.com/store/premium-plugins/woocommerce-abandoned-cart-pro/?utm_source=wprepo&utm_medium=topprolink&utm_campaign=AbandonedCartLite) adds advanced features such as:
+If you're looking for additional recovery tools, [Abandoned Cart Pro for WooCommerce](https://www.tychesoftwares.com/products/woocommerce-abandoned-cart-pro-plugin/?utm_source=wprepo&utm_medium=topprolink&utm_campaign=AbandonedCartLite) adds advanced features such as:
 * Email capture when Add to Cart is clicked
 * Exit-intent and Add to Cart popups
 * Send automated abandoned cart notifications via Messenger, SMS, and Email in a set time interval for better results.
@@ -110,7 +110,7 @@ Tyche Softwares also develops plugins for abandoned cart recovery, order deliver
 
 1. **[Flexi BOGO for WooCommerce](https://www.tychesoftwares.com/products/woocommerce-flexi-bogo-plugin/?utm_source=wprepo&utm_medium=link&utm_campaign=FlexiBOGO "Flexi BOGO for WooCommerce")**
 
-2. **[Abandoned Cart Pro for WooCommerce](https://www.tychesoftwares.com/store/premium-plugins/woocommerce-abandoned-cart-pro/?utm_source=wprepo&utm_medium=link&utm_campaign=AbandonedCartLite "Abandoned Cart Pro for WooCommerce")**
+2. **[Abandoned Cart Pro for WooCommerce](https://www.tychesoftwares.com/products/woocommerce-abandoned-cart-pro-plugin/?utm_source=wprepo&utm_medium=link&utm_campaign=AbandonedCartLite "Abandoned Cart Pro for WooCommerce")**
 
 3. **[Booking & Appointment Plugin for WooCommerce](https://www.tychesoftwares.com/products/woocommerce-booking-and-appointment-plugin/?utm_source=wprepo&utm_medium=prolink&utm_campaign=BookingAppointmentLite "Booking & Appointment Plugin for WooCommerce")**
 
@@ -130,7 +130,7 @@ Tyche Softwares also develops plugins for abandoned cart recovery, order deliver
 
 11. **[Price based on User Role for WooCommerce - Pro](https://www.tychesoftwares.com/products/woocommerce-price-user-role-plugin/?utm_source=wprepo&utm_medium=prolink&utm_campaign=ProductPricesByUserRoles "Price based on User Role for WooCommerce - Pro")**
 
-12. **[Currency per Product for WooCommerce - Pro](https://www.tychesoftwares.com/store/premium-plugins/currency-per-product-for-woocommerce/?utm_source=wprepo&utm_medium=topprolink&utm_campaign=CurrencyProductLite "Currency per Product for WooCommerce - Pro")**
+12. **[Currency per Product for WooCommerce - Pro](https://www.tychesoftwares.com/products/woocommerce-currency-per-product-plugin/?utm_source=wprepo&utm_medium=topprolink&utm_campaign=CurrencyProductLite "Currency per Product for WooCommerce - Pro")**
 
 **Some of our other free plugins:**
 
@@ -257,6 +257,18 @@ The admin can use the merge code `{{cart.unsubscribe}}' in the email templates. 
 This plugin communicates with our tracking server to send usage data **only** if the user has explicitly opted in to usage tracking. For detailed information about what is tracked, please refer to our [usage tracking documentation](https://www.tychesoftwares.com/docs/woocommerce-abandoned-cart-lite/default-settings/#f-reset-usage-tracking).
 
 == Changelog ==
+
+= 7.0.0 (08.12.2026) =
+* Enhancement - Rebuilt the plugin admin with a new React-based interface for the Dashboard, Abandoned Orders, Templates, Settings, Reminders Sent, Product Report and FAQ & Support pages.
+* Enhancement - Added the wcal_reminder_job_interval filter to change how often the reminder email job runs (default 15 minutes).
+* Fix - Security : Cart recovery link details are now kept only in the visitor's own session, and the account loaded must match the email address the reminder was sent to. This prevents a reused recovery link from signing someone in as another user.
+* Fix - Vulnerability reported by Wordfence.
+* Fix - When auto login was disabled, a registered customer who opened a recovery link and placed the order could have their cart captured again as a visitor cart, so the wrong cart was marked as recovered.
+* Fix - Carts abandoned by a customer on the same day as an earlier order were marked as ignored, so no reminder emails were sent for them.
+* Fix - Expired and used coupons were not deleted automatically, because the scheduled job failed the admin security check.
+* Fix - The paid date was not set on an order when its status was manually changed to Processing or Completed.
+* Fix - The database update notice for emoji support was shown on new installs whose tables already support emojis.
+* Fix - Payment date was not set when manually changing order status to Processing or Completed
 
 = 6.9.0 (15.10.2026) =
 * Fix - Security : Hardened cart recovery link validation. All recovery link tokens must now carry a valid integrity tag; older untagged tokens are rejected after the cutoff date.
@@ -718,3 +730,4 @@ For existing users, this setting will remain unchecked. For new users of the plu
 
 = 1.0 (18.02.2013) =
 * Initial release.
+
